@@ -105,11 +105,21 @@ const CARDS = {
   },
   polimerose: {
     title: "Polimerose", desc: ["Boss rush 3D em quatro fases, feito", "em equipe e publicado no itch.io."], tech: "Unreal Engine 5, Blueprints, C++",
-    css: "@keyframes b{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}.b{animation:b 2.4s linear infinite}",
-    art: (t) => sprite([
-      "..######..", "...#oo#...", "...#oo#...", "..#oooo#..", ".#oooooo#.", ".#pppppp#.", "#pppppppp#", "#pppppppp#", "##########",
-    ], 8, { "#": t.light, o: t.scene, p: t.pink }, 95, 28) +
-      [[122, 0], [136, 0.8], [146, 1.6]].map(([x, d]) => `<rect class="b" style="animation-delay:${d}s" x="${x}" y="58" width="6" height="6" fill="${t.gold}"/>`).join(""),
+    // Tero, o tatu cientista, ataca a ave mutante com a lanca. Quatro golpes por ciclo de vida do chefe.
+    css: "@keyframes a{0%,30%{transform:translateX(0)}38%{transform:translateX(-6px)}48%,56%{transform:translateX(30px)}78%,100%{transform:translateX(0)}}.a{animation:a 1.5s ease-in-out infinite}" +
+      "@keyframes f{0%,47%{transform:translateX(0)}54%{transform:translateX(12px) rotate(4deg)}80%,100%{transform:translateX(0)}}.f{animation:f 1.5s ease-out infinite;transform-origin:200px 98px}" +
+      "@keyframes h{0%,47%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.5)}}.h{animation:h 1.5s linear infinite;transform-box:fill-box;transform-origin:center}" +
+      "@keyframes v{0%,12%{transform:scaleX(1)}12.5%,37%{transform:scaleX(.75)}37.5%,62%{transform:scaleX(.5)}62.5%,87%{transform:scaleX(.25)}87.5%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.v{animation:v 6s linear infinite;transform-origin:20px 0}",
+    art: (t) => `<rect y="98" width="270" height="12" fill="${t.ground}"/><rect x="18" y="12" width="104" height="10" fill="${t.ground}"/><rect class="v" x="20" y="14" width="100" height="6" fill="${t.gold}"/>` +
+      `<g class="f">${sprite([
+        "...###............", "..#o###...........", "yy#####...........", "y...###...........", "....###.....gg....", "....###...gg##g...",
+        "....####.g####gg..", "....##########ggg.", "....###########ggg", "....g###########gg", ".....g#########g..", "......########....",
+        "........#..#......", "........#..#......", "........#..#......", ".......##.##......",
+      ], 5, { "#": t.deep, g: t.pink, y: t.gold, o: t.light }, 150, 18)}</g>` +
+      `<g class="a">${sprite([
+        "....#.#.....", "...#####....", "..ss##o###..", ".sss#######.", "sssllll.....", "sssllll.....", "sslllll.....", ".ssllll.....", "#.sllll.....", "####.##.....", "..##.##.....",
+      ], 4, { "#": t.pink, s: t.deep, l: t.light, o: t.scene }, 58, 54)}<rect x="66" y="75" width="74" height="4" fill="${t.gold}"/>${sprite(["#..", "###", "#.."], 4, { "#": t.light }, 138, 71)}<rect x="86" y="73" width="8" height="8" fill="${t.pink}"/></g>` +
+      `<g class="h" opacity="0">${sprite(["#.#.#", ".###.", "#####", ".###.", "#.#.#"], 4, { "#": t.gold }, 168, 63)}</g>`,
   },
   subida: {
     title: "A Subida", desc: ["Puzzle cooperativo online com quatro", "fases. Projeto em equipe."], tech: "Unity, C#, Photon Fusion",
